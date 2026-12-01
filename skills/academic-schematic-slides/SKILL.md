@@ -9,7 +9,16 @@ Journal-style slides whose figures look like Figure 1 of a strong paper: **schem
 
 ## Language
 - Talk to the user in the user's language. Slide text is **English by default** unless the user asks otherwise.
-- Keep slide text minimal: a short statement title, tiny labels, no paragraphs.
+- Keep slide text minimal and **in words, not sentences** (see "Text discipline" below): noun-phrase title, a one-or-two-word subtitle naming the slide's role, tiny word labels, no paragraphs.
+
+## Text discipline (words, not sentences)
+The figure speaks; text only names things. Applies to titles, labels, callouts, legends and notes on every slide.
+1. **Words and short phrases only.** No subject-verb-object sentences, no full stops, no "we ...", "this shows ...". Write `LM pseudo-labels`, not `We fit per-image labels with LM`; `Frozen backbone`, not `The backbone is kept frozen`.
+2. **Budget**: about 30 words per slide at most (formulas count as one word; numbers, units, page chrome, source note and tags do not count). Titles 2-4 words, never more than 6. Labels 1-3 words. If a slide needs more, split it or draw it.
+3. **Title = noun phrase** that names the topic (`Scale ambiguity`, `Training loop`, `Holdout results`), not a conclusion sentence. A finding is shown by the figure and one short annotation (`-9 %`, `no gain`), not by the title.
+4. **Subtitle = what kind of slide this is**: one or two words straight under the title, from a small fixed vocabulary: `Background`, `Problem`, `Related work`, `Concept`, `Method`, `Data`, `Setup`, `Experiments`, `Results`, `Analysis`, `Discussion`, `Limitations`, `Next steps`, `Glossary`, `Appendix` (add a new one only when none fits, and reuse it consistently). Same position, size and colour on every content slide; cover and section-divider slides have none. The footer section label stays as it is.
+5. **Parentheses and lists**: prefer a symbol, a number or a small icon over words (`up arrow`, `x`, check mark). Bullet lists are not allowed; a row of 3-5 labelled pictures is.
+6. Explanations for a beginner go in the **figure** (a worked example drawn with real numbers), not in captions.
 
 ## Core idea: schematic first (most important rule)
 Most slides should be a **schematic illustration**: model architectures, pipelines, mechanisms, before/after comparisons, training vs. inference, data flow.
@@ -23,7 +32,7 @@ Details, vocabulary and SVG snippets: `references/figure-grammar.md`. See `asset
 
 ## Hard deliverable spec
 - One SVG per slide, converted to a PNG with the same base name; **1920x1080 (16:9)**; files `NN_slug.svg` / `NN_slug.png`. Number of slides is unlimited; 40-70 is normal for a literature review.
-- **One point per slide.** Title = short statement sentence. Information already in the figure is not repeated in text.
+- **One point per slide.** Title = noun phrase (2-4 words) plus a role subtitle (`Method`, `Results`, ...), see "Text discipline". Information already in the figure is not repeated in text.
 - **Cover slide: the title only** (no date, author, affiliation) unless the user asks.
 - **All variables and formulas are truly typeset maths**, including labels inside figures; one symbol, one notation, whole deck. Never fake maths with plain text or an unchecked font. See `references/math.md`.
 - Figures over tables or bullet text. A symbol matrix is acceptable only to compare many items on many attributes.
@@ -37,9 +46,10 @@ Details, vocabulary and SVG snippets: `references/figure-grammar.md`. See `asset
 3. **Build shared components once** (page chrome, panel, label, arrow, stack, MLP, vector, thumbnail, colour map, maths helper) and **generate slides with a script**. Do not hand-write dozens of SVGs.
 4. **After each slide: render to PNG and look at it** (zoom into dense regions), fix and re-render until clean. Checklist and what bad looks like: `references/review.md`. Keep a short `review_log.md` with one line per slide.
 5. **Finish with a whole-deck pass**: order, consistency of colours, line styles, notation, tags, panel letters, positions of recurring elements.
-6. Report: output path, slide count, outline, tools used, tagged slides, items needing user confirmation, anything unresolved.
+6. **Export `.pptx` (by default, once the PNGs pass the deck-wide check; skip only if the user says they do not want it)**: `python scripts/png_to_pptx.py --png-dir <deck>/png --out <deck>/<name>.pptx --title "<deck title>"` (needs `python-pptx` in the project's own Python environment; add it with the user's package manager, never globally). Each slide becomes one full-bleed 16:9 picture, so layout and typeset maths match the PNGs exactly; the text is **not** editable in PowerPoint, so say this in the report. Optional `--notes notes.json` (`{"01_cover": "speaker notes"}`) fills the notes pane. The script re-opens the file and fails if the slide count differs from the PNG count or a slide does not hold exactly one picture. Re-run it after every rebuild of the PNGs so the `.pptx` never goes stale.
+7. Report: output path (SVG, PNG and `.pptx`), slide count, outline, tools used, tagged slides, items needing user confirmation, anything unresolved.
 
-Suggested layout of the deliverable: `<deck>/svg/`, `<deck>/png/`, `<deck>/assets/`, `<deck>/build/` (generator and helpers), `outline.md`, `review_log.md`, `README.md` (how to rebuild).
+Suggested layout of the deliverable: `<deck>/svg/`, `<deck>/png/`, `<deck>/<name>.pptx`, `<deck>/assets/`, `<deck>/build/` (generator and helpers), `outline.md`, `review_log.md`, `README.md` (how to rebuild, including the pptx command).
 
 ## Which reference to read
 | Need | File |
@@ -67,6 +77,6 @@ For scene illustrations (a camera, a room, a lab bench) either (a) use an image-
 Never present a guessed number, an unread claim or a made-up example as fact. Tag it, or leave it out, or ask. Charts built from invented numbers say so (`illustrative data`). Source of numbers goes bottom-right in small type.
 
 ## Relation to other skills and output types
-- If the user wants a **PNG/SVG-page deck or figures**, use this skill. If they explicitly want an editable `.pptx`/Google Slides/PDF-from-a-deck-tool file, use the matching tool, but still apply this skill's figure grammar for the pictures inside it (draw the figures as SVG/PNG and place them).
+- If the user wants a **PNG/SVG-page deck or figures**, use this skill; the deliverable also includes a full-bleed-picture `.pptx` made by `scripts/png_to_pptx.py` (workflow step 6). If they explicitly want **editable text** in `.pptx`/Google Slides/PDF-from-a-deck-tool, use the matching tool, but still apply this skill's figure grammar for the pictures inside it (draw the figures as SVG/PNG and place them).
 - For a stand-alone chart, follow the chart rules here (palette, error bars, colour-blind safety); if a dedicated charting skill is present it may be used for the plotting itself.
 - Manuscript figures for papers can reuse the same figure grammar; keep the same palette and semantic language.

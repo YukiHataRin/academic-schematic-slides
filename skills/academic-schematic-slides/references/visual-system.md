@@ -43,7 +43,8 @@ Set on the root: `font-kerning:none; font-variant-ligatures:none; text-rendering
 | Element | Size (px) | Weight | Colour |
 |---|---|---|---|
 | Slide title | 46 (shrink to 40 if it would exceed one line) | 700 | ink |
-| Cover title | 84-90 (subtitle 52, regular) | 700 | ink |
+| Slide subtitle (role: Method, Results, ...) | 26, letter-spacing 0.04em | 600 | primary blue; one fixed position on every content slide (none on cover and section slides) |
+| Cover title | 84-90 (second line after a colon split: 52, regular; this is not a role subtitle, the cover has none) | 700 | ink |
 | Section title | 100-112 | 700 | ink |
 | Panel title | 26 | 700 | muted; teal text for training-only, primary for inference |
 | Panel letter | 34 | 800 | ink |
@@ -56,11 +57,11 @@ Set on the root: `font-kerning:none; font-variant-ligatures:none; text-rendering
 | Section label (bottom-left) | 22 | 500 | muted |
 | Page number | 26 | 600 | muted |
 
-Minimum text size anywhere: 20 px. Titles: short declarative sentences, sentence case, no final full stop ("Training uses text; inference does not").
+Minimum text size anywhere: 20 px. Titles: noun phrases of 2-4 words (6 at most), sentence case, no final full stop ("Training loop", "Holdout results"); no sentences. Under every content slide's title a **subtitle** names the slide's role in one or two words ("Method", "Results"; vocabulary in `SKILL.md`, Text discipline).
 
 ## Page grid (chrome)
 - Margins: left/right **96 px** for text; wide panels may reach 72-1848.
-- Title baseline at **y = 104**, left x = 96.
+- Title baseline at **y = 104**, left x = 96. Subtitle baseline at **y = 146**, left x = 96. The figure area therefore starts at **y = 170** (not 150).
 - Content area: **y 150 to 940**.
 - Legend row: baseline y = 978 (swatch height 28, label 22 px muted), x = 96.
 - Source note: right-aligned at x = 1824, y = 972, 20 px muted.

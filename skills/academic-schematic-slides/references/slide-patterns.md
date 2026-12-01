@@ -1,6 +1,6 @@
 # Slide patterns
 
-Layout recipe for each slide type. All coordinates are for 1920x1080 and follow `visual-system.md`. Each slide has one point, a short statement title at (96, 104), the footer chrome, and a figure that carries the content. Sample PNGs in `assets/samples/` show most of these.
+Layout recipe for each slide type. All coordinates are for 1920x1080 and follow `visual-system.md`. Each slide has one point, a noun-phrase title at (96, 104) with a role subtitle at (96, 146) (figure area starts at y = 170), the footer chrome, and a figure that carries the content. Sample PNGs in `assets/samples/` show most of these.
 
 ## Cover (`01_cover`)
 - Only the title (as the user gave it). No date, author, affiliation, logo, unless requested.
@@ -31,17 +31,17 @@ Layout recipe for each slide type. All coordinates are for 1920x1080 and follow 
 
 ## Step-by-step build-up (`04_build_step2`, `05_build_step3`)
 - Identical base layout on every step; each step adds one element group; reserved empty zones show a dashed outline with a muted title "added in step N".
-- Titles "Step k: <what is added>". Last step: complete figure, then an inference view with removed parts greyed and crossed.
+- Titles "<Topic>, step k" (subtitle stays from the fixed vocabulary, normally `Method`). Last step: complete figure, then an inference view with removed parts greyed and crossed.
 
 ## Two-way comparison / before-after (`06_concept_two_approaches`)
 - Two equal panels (72-948 and 972-1848, y 170-810), letters a and b. Same components drawn in both; differences carried by fill, marks, and a small quantitative bar or pill at the bottom of each panel.
-- Title states the conclusion ("Training only a small head leaves the backbone untouched").
+- Title names the topic ("Frozen backbone"); the conclusion is carried by the figure and one short annotation, not by a sentence. Subtitle `Method` or `Results`.
 - If numbers are invented, tag `illustrative`.
 
 ## Results chart (`07_results_chart`)
 - Panel a: grouped bars (3 groups x 2-4 series) with error bars, value labels, legend row at the top, "lower/higher is better" at the right. Panel b (optional): lines with s.d. bands and direct labels.
 - Axis lines only; ticks at round values; unit in the caption; source or "mean +- s.d., n = ..." bottom-left; honesty tag if synthetic.
-- Title states the finding with the direction ("The compact head lowers error on all three datasets").
+- Title names the measurement ("Holdout results"); the direction of the finding is an arrow or a delta label on the chart ("-9 %"). Subtitle `Results`.
 - Never more than 4 series per chart. Extra series go to another slide.
 
 ## Qualitative results (images)

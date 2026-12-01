@@ -51,6 +51,11 @@ This skill ships no checker. You are a capable visual model: use that. A slide i
 - Too crowded (touching elements, small text under 20 px, more than about 6-8 objects in a figure, paragraphs).
 - Too empty (large dead areas inside panels, a tiny figure floating on the page, a panel much larger than its content). Fix by resizing the panel or the figure, not by adding text.
 
+**Text discipline**
+- Any sentence (verb phrase, full stop, "we", "this"), any bullet list, a title over 4 words (6 at most) or a title that states a conclusion: rewrite as words.
+- Subtitle missing, not from the vocabulary, or at a different position/size from other slides.
+- More than about 30 words on the slide (formulas count as one; numbers, units, source note, tags and page chrome do not): cut or split.
+
 **Schematic-style check**
 - Remove the labels mentally (see `figure-grammar.md`). Cards with sentences, equal boxes for unequal things, text-only flows: redraw as a schematic.
 
