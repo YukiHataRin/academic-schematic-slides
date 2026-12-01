@@ -57,7 +57,7 @@ Set on the root: `font-kerning:none; font-variant-ligatures:none; text-rendering
 | Section label (bottom-left) | 22 | 500 | muted |
 | Page number | 26 | 600 | muted |
 
-Minimum text size anywhere: 20 px. Titles: noun phrases of 2-4 words (6 at most), sentence case, no final full stop ("Training loop", "Holdout results"); no sentences. Under every content slide's title a **subtitle** names the slide's role in one or two words ("Method", "Results"; vocabulary in `SKILL.md`, Text discipline).
+Minimum text size anywhere: 20 px. Titles: noun phrases of 2-4 words (6 at most), **Title Case** (every major word capitalised; the subtitle uses the same capitalisation), no final full stop ("Training Loop", "Holdout Results"); no sentences. Under every content slide's title a **subtitle** names the slide's role in one or two words ("Method", "Results", "Related Work"; vocabulary in `SKILL.md`, Text discipline).
 
 ## Page grid (chrome)
 - Margins: left/right **96 px** for text; wide panels may reach 72-1848.
