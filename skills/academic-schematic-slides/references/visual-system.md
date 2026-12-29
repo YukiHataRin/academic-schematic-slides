@@ -100,9 +100,9 @@ Minimum text size anywhere: 20 px. Titles: noun phrases of 2-4 words (6 at most)
 Every slide that uses these shows a **legend** (only the entries it uses).
 
 ## Panels and labels
-- Multi-panel figures: bold lowercase **a, b, c** (34 px, weight 800) at the top-left inside each panel, followed by the panel title (26 px bold) if any. Letters run left-to-right, top-to-bottom. Single-panel slides may omit the letter, but be consistent within the deck.
+- Default to a **single focal panel** per slide (no panel letter needed). Use at most two panels (**a, b**, bold lowercase 34 px weight 800 at top-left inside each panel, followed by a 26 px bold panel title if any) ONLY when a direct side-by-side contrast IS the single concept of the slide. Never use 3+ panels (`a, b, c, ...`) on one slide.
 - Panel title colour follows the semantic language (teal training-only, blue inference, muted neutral, grey removed).
-- Zoom-in insets are normal panels with the next free letter, linked by dashed lines (see figure-grammar).
+- Zoom-in details belong on their own dedicated next slide rather than squeezed as a third inset panel on the same slide.
 - Training branches go **above** the inference path; data flows **left to right**; the input is at the left.
 
 ## Chart conventions

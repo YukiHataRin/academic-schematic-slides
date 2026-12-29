@@ -1,6 +1,6 @@
 ---
 name: academic-schematic-slides
-description: "Use this skill whenever the user wants a presentation, slide deck, slides, talk, lab meeting, journal club, paper reading, literature review, thesis or research-proposal pages, or any single figure to be drawn: diagram, architecture figure, model figure, flowchart, pipeline, workflow, method figure, mechanism figure, concept figure, schematic, illustration, Figure 1. Applies even when no style or format is named. Produces academic, journal-style (Nature-like) slides in which most figures are schematic illustrations that draw the data itself (images, maps, feature vectors, layer stacks, node graphs, curves) instead of text cards joined by arrows; one SVG per slide, rendered to 1920x1080 PNG, with real typeset math and a mandatory visual self-check. Chinese triggers: 簡報, 投影片, 流程圖, 架構圖, 示意圖, 方法圖, 組會, 文獻研討, 論文導讀."
+description: "Use this skill whenever the user wants a presentation, slide deck, slides, talk, lab meeting, journal club, paper reading, literature review, thesis or research-proposal pages, or any single figure to be drawn: diagram, architecture figure, model figure, flowchart, pipeline, workflow, method figure, mechanism figure, concept figure, schematic, illustration, Figure 1. Applies even when no style or format is named. Produces academic, journal-style (Nature-like) slides strictly following one concept per slide with minimal word-only text, generous whitespace, and schematic illustrations that draw the data itself (images, maps, feature vectors, layer stacks, node graphs, curves) instead of text cards joined by arrows; one SVG per slide, rendered to 1920x1080 PNG, with real typeset math and a mandatory visual self-check. Chinese triggers: 簡報, 投影片, 流程圖, 架構圖, 示意圖, 方法圖, 組會, 文獻研討, 論文導讀."
 ---
 
 # Academic schematic slides (SVG to PNG)
@@ -11,13 +11,23 @@ Journal-style slides whose figures look like Figure 1 of a strong paper: **schem
 - Talk to the user in the user's language. Slide text is **English by default** unless the user asks otherwise.
 - Keep slide text minimal and **in words, not sentences** (see "Text discipline" below): noun-phrase title, a one-or-two-word subtitle naming the slide's role, tiny word labels, no paragraphs.
 
+## One concept per slide (strict pacing and density discipline)
+Every slide teaches **exactly one idea** and must be grasped in 2-3 seconds. Slides are free; visual crowding is fatal. **Split aggressively** rather than packing a page.
+1. **Default to one focal visual per slide.** One schematic, one chart, one equation with its visual gloss, or one qualitative comparison.
+2. **Maximum 2 panels (`a`, `b`), and ONLY for a direct single-concept contrast** (e.g., before vs. after, prior vs. ours, input vs. output). **Never put 3 or more panels (`a/b/c/...`)** or two unrelated charts/topics on one slide.
+3. **Separate overview from detail.** Do **not** cram a full architecture, its training-only branch, and a zoomed-in sub-module inset onto one slide. Instead, use consecutive slides: overview/inference path on one slide, training branch added on the next, and zoomed-in module detail on its own dedicated slide.
+4. **Element cap**: keep a single slide to about **4-5 core visual elements** (exceptions: a final full-architecture recap slide after step-by-step build-up slides, or a clean qualitative image grid). If a diagram needs more, break it into a step-by-step build-up sequence where each slide adds one piece.
+5. **One chart / one finding per slide.** Never pair a bar chart and a line chart (or two different benchmarks) on the same slide. Split them into consecutive slides.
+6. **Parallel points split across slides.** If there are 3-5 gaps, limitations, or contributions, give each one its own focused slide (optionally preceded by a sparse visual map slide) instead of crowding 4-5 mini-figures onto one page.
+7. **Generous whitespace**: leave roughly **35-45 %** of the canvas open so the single focal graphic breathes. If a slide feels sparse, make the single focal figure larger and clearer—never add extra panels or text to fill space.
+
 ## Text discipline (words, not sentences)
 The figure speaks; text only names things. Applies to titles, labels, callouts, legends and notes on every slide.
 1. **Words and short phrases only.** No subject-verb-object sentences, no full stops, no "we ...", "this shows ...". Write `LM pseudo-labels`, not `We fit per-image labels with LM`; `Frozen backbone`, not `The backbone is kept frozen`.
-2. **Budget**: about 30 words per slide at most (formulas count as one word; numbers, units, page chrome, source note and tags do not count). Titles 2-4 words, never more than 6. Labels 1-3 words. If a slide needs more, split it or draw it.
+2. **Budget**: about **15-20 words per slide at most** (formulas count as one word; numbers, units, page chrome, source note and tags do not count). Titles 2-4 words, never more than 6. Labels 1-3 words. If a slide needs more, split it or draw it.
 3. **Title = noun phrase** that names the topic, in **Title Case** like the subtitle (`Scale Ambiguity`, `Training Loop`, `Holdout Results`), not a conclusion sentence. A finding is shown by the figure and one short annotation (`-9 %`, `no gain`), not by the title.
 4. **Subtitle = what kind of slide this is**: one or two words straight under the title, from a small fixed vocabulary: `Background`, `Problem`, `Related work`, `Concept`, `Method`, `Data`, `Setup`, `Experiments`, `Results`, `Analysis`, `Discussion`, `Limitations`, `Next steps`, `Glossary`, `Appendix` (add a new one only when none fits, and reuse it consistently). Written in **Title Case exactly like the title** (`Related Work`, `Next Steps`, not `Related work`). Same position, size and colour on every content slide; cover and section-divider slides have none. The footer section label stays as it is.
-5. **Parentheses and lists**: prefer a symbol, a number or a small icon over words (`up arrow`, `x`, check mark). Bullet lists are not allowed; a row of 3-5 labelled pictures is.
+5. **Parentheses and lists**: prefer a symbol, a number or a small icon over words (`up arrow`, `x`, check mark). Bullet lists are not allowed; if multiple items must be shown, give each its own slide (or at most 2-3 tiny labelled objects for a direct comparison).
 6. Explanations for a beginner go in the **figure** (a worked example drawn with real numbers), not in captions.
 
 ## Core idea: schematic first (most important rule)
@@ -26,13 +36,13 @@ Most slides should be a **schematic illustration**: model architectures, pipelin
 2. **Never** draw "one white card per step, text inside, arrows chaining the cards in a row or column". Equal-sized boxes must not stand for unlike things. No slide-sized walls of text.
 3. **Label-removal test**: remove every text label mentally. If the structure and the data are no longer visible, it is a dull card diagram. Redraw it.
 4. Inherently sequential content (pipelines, protocols, timelines) is also drawn schematically: nodes are pictures of the data or of the object, the connectors carry small operation marks, zones group the stages.
-5. Use space as grammar: tinted zones, fixed semantic colours/line styles, zoom-in insets, panel letters, formulas written on the arrows or tensors they describe, complex figures built up over several slides.
+5. Use space as grammar: tinted zones, fixed semantic colours/line styles, dedicated zoom-in follow-up slides, formulas written on the arrows or tensors they describe, and complex figures built up one concept at a time over several slides.
 
 Details, vocabulary and SVG snippets: `references/figure-grammar.md`. See `assets/samples/09_card_vs_schematic.png` for the same pipeline drawn both ways.
 
 ## Hard deliverable spec
-- One SVG per slide, converted to a PNG with the same base name; **1920x1080 (16:9)**; files `NN_slug.svg` / `NN_slug.png`. Number of slides is unlimited; 40-70 is normal for a literature review.
-- **One point per slide.** Title = noun phrase (2-4 words) plus a role subtitle (`Method`, `Results`, ...), see "Text discipline". Information already in the figure is not repeated in text.
+- One SVG per slide, converted to a PNG with the same base name; **1920x1080 (16:9)**; files `NN_slug.svg` / `NN_slug.png`. Number of slides is unlimited; favour more cleaner slides over fewer crowded ones.
+- **Strictly one concept per slide** (1 focal visual, max 2 panels only for direct A/B contrast, max ~4-5 core visual elements, max ~15-20 words; see "One concept per slide" and "Text discipline"). Title = noun phrase (2-4 words) plus a role subtitle (`Method`, `Results`, ...). Information already in the figure is not repeated in text.
 - **Cover slide: the title only** (no date, author, affiliation) unless the user asks.
 - **All variables and formulas are truly typeset maths**, including labels inside figures; one symbol, one notation, whole deck. Never fake maths with plain text or an unchecked font. See `references/math.md`.
 - Figures over tables or bullet text. A symbol matrix is acceptable only to compare many items on many attributes.
@@ -41,7 +51,7 @@ Details, vocabulary and SVG snippets: `references/figure-grammar.md`. See `asset
 - Fixed page number position, small section label bottom-left, one visual language across the deck.
 
 ## Workflow
-1. **Outline first** (`outline.md`): slide order, the single point of each slide, and for each slide the figure type (schematic, mechanism, chart, maths...). Content comes from the user's sources (paper, notes, data). If a detail is missing, read the source or ask; never invent. Mark gaps with tags.
+1. **Outline first** (`outline.md`): slide order, the **single concept** of each slide, and for each slide its single focal visual (schematic, mechanism, single chart, zoomed detail, maths...). Audit the outline before drawing: split any slide that contains two ideas, two charts, or both overview and zoom-in detail. Content comes from the user's sources (paper, notes, data). If a detail is missing, read the source or ask; never invent. Mark gaps with tags.
 2. **Choose tools** from what the environment offers (see below). Decide the maths route, the SVG-to-PNG route, and fonts.
 3. **Build shared components once** (page chrome, panel, label, arrow, stack, MLP, vector, thumbnail, colour map, maths helper) and **generate slides with a script**. Do not hand-write dozens of SVGs.
 4. **After each slide: render to PNG and look at it** (zoom into dense regions), fix and re-render until clean. Checklist and what bad looks like: `references/review.md`. Keep a short `review_log.md` with one line per slide.

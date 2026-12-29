@@ -3,7 +3,7 @@
 # Academic Schematic Slides
 
 **Draw the data, not text cards.**<br>
-A Claude skill that makes journal-style slides and figures: schematic illustrations first, one point per slide, real typeset maths, and a mandatory visual self-check.
+A Claude skill that makes journal-style slides and figures: schematic illustrations first, strictly one concept per slide with minimal word-only text, real typeset maths, and a mandatory visual self-check.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-2ea44f.svg)](LICENSE)
 [![Claude Code skill](https://img.shields.io/badge/Claude_Code-skill-D97757.svg)](#install)
@@ -51,7 +51,7 @@ When an LLM is asked for "a slide" or "a figure", these are the failure modes th
 | Typical failure | What the skill does about it |
 |---|---|
 | White cards with text, chained by arrows | The central rule: boxes hold *operations*, data is *drawn*. A vocabulary table maps each kind of data (image, depth map, vector, token grid, backbone, MLP, loss, ...) to a picture. |
-| Slides that are walls of text | One point per slide, words instead of sentences (about 30 words at most), a noun-phrase title plus a one-or-two-word role subtitle (`Method`, `Results`, ...), no bullet lists, no information repeated in text that the figure already shows. |
+| Crowded slides and walls of text | Strictly one concept per slide: one focal visual (never 3+ panels; 2 panels `a/b` only for direct contrast), ~4-5 core elements max, ~35-45 % open whitespace, and words instead of sentences (~15-20 words at most), with a noun-phrase title plus a role subtitle (`Method`, `Results`, ...) and no bullet lists. |
 | Maths pasted in as plain text or an unchecked font | All variables and formulas must be truly typeset, including labels inside figures. `references/math.md` lists several typesetting routes. |
 | Text running out of boxes, labels under arrows, clipped edges | A checklist (`references/review.md`) and a rule that a slide is not done until the agent has looked at the rendered PNG and zoomed into dense regions. |
 | Invented numbers that look like facts | Uncertain content gets a small tag (`unverified`, `estimate`, `to be confirmed`, `illustrative`); untagged means checked against the source. |
@@ -131,12 +131,12 @@ Everything below ships in [`skills/academic-schematic-slides/assets/samples/`](s
   | Emphasis / bottleneck | orange-red, at most one or two per slide |
   | Honesty tag | purple pill |
 
-- **Step-by-step build-ups.** Complex figures are split across slides; each slide adds one idea and the base never moves. Empty dashed placeholders reserve space for parts that come later.
-- **Zoom-in insets** linked by dashed connectors, drawn in the same visual language as the main figure.
+- **Step-by-step build-ups.** Any figure with more than ~4-5 core elements is split across consecutive slides; each slide introduces one concept and the base never moves.
+- **Dedicated zoom-in slides.** Instead of cramming a third inset panel onto an architecture slide, highlight the module on slide *k* and enlarge its interior across slide *k+1* in the same visual language.
 - **Training above, inference below, flow left to right**, with arrows that never run through labels.
 
 **Content discipline**
-- **One point per slide, in words not sentences.** Noun-phrase title (2-4 words) with a role subtitle such as `Background`, `Method`, `Experiments` or `Results` directly under it; about 30 words per slide at most; no bullet lists. The cover is the title only.
+- **Strictly one concept per slide, in words not sentences.** One focal visual (max 2 panels `a/b` only for direct contrast, one chart/finding per slide, ~35-45 % whitespace), noun-phrase title (2-4 words) with a role subtitle such as `Background`, `Method`, `Experiments` or `Results` directly under it, about 15-20 words per slide at most, and no bullet lists. The cover is the title only.
 - **Truly typeset maths**, including labels inside figures; one symbol, one notation for the whole deck; formulas can be set in pieces and annotated with leader lines.
 - **Honest labelling.** `unverified`, `estimate`, `to be confirmed` and `illustrative` tags, placed on the element they concern. Sources go bottom-right. Charts built from invented numbers say so.
 - **Colour that survives scrutiny.** viridis and cividis stop lists are provided, rainbow/jet is ruled out, every colour map needs a colour bar with range and unit, and colour is never the only carrier of meaning.

@@ -97,7 +97,7 @@ Frozen: F `#E9EDF4`, S `#8491B4` + snowflake (three crossing lines, r 10) at the
 
 **Caption icon**: rounded rect (1.6 px outline) and three horizontal bars, widths 70/70/45 % at opacity 0.55.
 
-**Zoom-in connector**: dashed rectangle (`4 4`, 1.4 px, muted) around the small source object; two dashed lines from its two bottom (or right) corners to the two matching corners of the enlarged panel; the enlarged panel carries the next panel letter and shows the same component enlarged *in the same visual language*, with the interior detail that is hidden at slide scale (layer sizes, input vector, outputs).
+**Zoom-in detail (dedicated next slide)**: instead of squeezing an enlarged inset box onto an already full architecture slide, highlight the source module with a subtle dashed rectangle (`4 4`, 1.4 px, muted or accent) on slide k, then draw the enlarged interior of that module across the full canvas on **slide k+1** *in the same visual language* (with layer sizes, input vector, outputs). Only place an inset on the same slide if the main diagram is tiny (<= 3 elements) and plenty of whitespace remains.
 
 ## 4. Spatial language
 
@@ -105,15 +105,15 @@ Frozen: F `#E9EDF4`, S `#8491B4` + snowflake (three crossing lines, r 10) at the
 2. **Fixed semantics** (see `visual-system.md`): frozen, trained, training-only, inference path, removed. Same look on every slide, and a legend.
 3. **Layout**: training branches **above**, the inference path **below**, so "inference is only the bottom row" is visible at a glance. Data flows left to right. Connectors are straight or orthogonal; **arrows never run through labels or other elements**, leave at least 12 px clearance and route around.
 4. **Symbols on the figure**: put typeset symbols directly on the tensor, vector or arrow they name (the image `x`, the map `\hat{y}`, the scalar `s`), and loss symbols inside loss nodes. Do not create a separate symbol glossary column.
-5. **Multi-panel**: a, b, c inside one slide when concept, architecture and enlarged detail belong together. Each panel still holds little.
+5. **Single focus over multi-panel**: default to **one focal figure per slide** with no panel letters. Use at most **two panels (`a`, `b`)** ONLY when direct side-by-side comparison IS the single concept (e.g., before vs. after, prior vs. ours). **Never** pack three or more panels (`a`, `b`, `c`, ...) onto one slide—move zoomed insets, auxiliary branches, and extra charts to their own consecutive slides.
 6. **Labels**: 22-24 px muted, directly under (or beside) the object, centred; one to three words. Never inside the drawing of a network.
 7. **Rhythm**: align rows on common centre lines; equal horizontal gaps; objects of the same kind have the same size on every slide.
 8. **Compare methods with the same grammar**: "ours" and "prior" use the same components, sizes and colours so the only visible differences are the real differences; mark a bottleneck with an orange-red zone/pill.
-9. **Whitespace**: leave empty areas rather than filling them with text; but avoid large dead blocks inside panels (shrink the panel or enlarge the figure).
+9. **Whitespace**: aim for **35-45 %** open whitespace on every slide so the single concept stands out immediately. Never add extra text or extra sub-figures to "fill" empty space; if the single figure looks too small, simply scale it up and centre it cleanly.
 
 ## 5. Step-by-step build-up
 
-For architectures and mechanisms with more than about 6 elements, split into several slides. **Each slide adds exactly one idea; the base drawing never moves.** Typical order: (1) input and backbone, (2) add the head and output (and an enlarged inset), (3) add the training-only branch, (4) add losses and targets, (5) the inference view (training parts greyed with a cross, or removed). Reserve empty, dashed placeholder panels for parts that come later so the page does not reflow. Titles can be numbered ("Step 2: ..."). See `assets/samples/04_build_step2.png` and `05_build_step3.png` (same base, one more panel).
+For any architecture or mechanism with more than about **4-5 core visual elements** (or more than one conceptual stage), split it across consecutive slides. **Each slide introduces exactly one concept; the base drawing never moves.** Typical order: (1) input, backbone, and output (inference path), (2) add the training-only branch and loss, (3) dedicated zoom-in slide for one internal module, (4) inference-only view (training parts greyed/removed). Reserve light placeholder space so the base diagram stays anchored across slides. Titles stay concise noun phrases (`<Topic>, Step k`). See `assets/samples/04_build_step2.png` and `05_build_step3.png` (same base, one more group).
 
 ## 6. When the content is naturally a pipeline or flow
 
@@ -145,9 +145,9 @@ Still schematic: use pictures of the data at the nodes (thumbnails, vectors, gri
 | Use zones, fixed colours and line styles for roles | Use colour randomly or box everything alike |
 | Put training above, inference below, flow left to right | Let arrows cross labels or each other |
 | Typeset symbols on the figure itself | List symbols in a glossary column |
-| Enlarge hidden detail in an inset linked by dashed lines | Cram internal detail into the main drawing |
-| Split complex figures across slides, base fixed | Draw 25 elements on one slide |
+| Put hidden detail on its own dedicated zoom-in next slide | Cram main pipeline + inset (`a/b/c`) onto one slide |
+| Split complex figures across slides (> 4-5 elements), base fixed | Draw 8+ elements or 3+ panels on one slide |
 | One legend with only the used entries | Leave semantics unexplained |
 | Colour bar with range and unit on every colour map | Show unlabeled colour maps |
 | Same size/look for same kind of object everywhere | Vary sizes arbitrarily |
-| Leave whitespace | Fill space with sentences |
+| Keep 35-45 % open whitespace around one focal visual | Fill whitespace with extra panels or sentences |

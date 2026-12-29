@@ -1,6 +1,6 @@
 # Slide patterns
 
-Layout recipe for each slide type. All coordinates are for 1920x1080 and follow `visual-system.md`. Each slide has one point, a noun-phrase title at (96, 104) with a role subtitle at (96, 146) (figure area starts at y = 170), the footer chrome, and a figure that carries the content. Sample PNGs in `assets/samples/` show most of these.
+Layout recipe for each slide type. All coordinates are for 1920x1080 and follow `visual-system.md`. Each slide carries **strictly one concept**, one focal visual (never 3+ panels, and 2 panels `a/b` only for direct contrast), generous whitespace (35-45 % open), a noun-phrase title at (96, 104) with a role subtitle at (96, 146) (figure area starts at y = 170), and the footer chrome. Sample PNGs in `assets/samples/` calibrate the visual grammar (note: prefer splitting multi-zone samples like `03_architecture` across consecutive slides so each slide stays focused on one concept).
 
 ## Cover (`01_cover`)
 - Only the title (as the user gave it). No date, author, affiliation, logo, unless requested.
@@ -13,36 +13,36 @@ Layout recipe for each slide type. All coordinates are for 1920x1080 and follow 
 - Minimal: no pictures. Footer section label may be omitted.
 
 ## Concept / intuition slide
-- Goal: make the idea visible in a few seconds with a drawing of the situation, not a definition.
-- One scene or one comparison: a drawn physical setup (camera, ray, objects), two distributions, before/after panels, a space with clusters.
-- Use panels a/b for "situation" vs "consequence". One pill (orange-red or neutral) can state the take-away in at most six words.
-- Add a single caption line only if the drawing cannot say it.
+- Goal: make **one** idea visible in 2-3 seconds with a single large, clean drawing of the situation, not a definition.
+- One scene or one direct contrast: a drawn physical setup (camera, ray, objects), two distributions, or before/after panels.
+- Use panels a/b **only** when direct contrast IS the single concept ("situation" vs "consequence", "before" vs "after"). One pill (orange-red or neutral) can state the take-away in at most four words.
+- Keep text minimal; no extra caption sentence.
 
 ## Mechanism / method slide
-- A schematic of how one thing works: the data in, the operation, the data out, drawn with the vocabulary of `figure-grammar.md`.
-- Horizontal flow centred at y of about 600 inside a zone; labels under objects; symbols on tensors and arrows.
-- If a detail matters, add an enlarged inset below or to the side (panel c) linked by dashed lines.
+- A clean schematic of how **one** module or step works: the data in, the operation, the data out (~4-5 core elements max), drawn with the vocabulary of `figure-grammar.md`.
+- Horizontal flow centred vertically with generous margins; short 1-3 word labels under objects; symbols directly on tensors and arrows.
+- **Do not** cram an enlarged inset onto the same slide; place any zoomed-in internal detail on the **next slide** as its own dedicated focus slide (optionally showing a tiny dimmed mini-map of where it came from).
 - Add a tag if the mechanism's source is uncertain.
 
-## Architecture overview (`03_architecture`)
-- Three zones: **a** training-only (top, teal dashed), **b** inference path (below, blue tinted, contains input -> frozen encoder -> features -> head -> output), **c** enlarged detail (inset linked by dashed lines).
-- Input thumbnail left, output colour map right with colour bar; losses as circles where prediction meets target (training-only zone); legend at y = 978.
-- Complex architectures: use the build-up pattern instead.
-
-## Step-by-step build-up (`04_build_step2`, `05_build_step3`)
-- Identical base layout on every step; each step adds one element group; reserved empty zones show a dashed outline with a muted title "added in step N".
-- Titles "<Topic>, step k" (subtitle stays from the fixed vocabulary, normally `Method`). Last step: complete figure, then an inference view with removed parts greyed and crossed.
+## Architecture overview & build-up (`04_build_step2`, `05_build_step3`)
+- **Default to sequential build-up rather than one crowded multi-zone overview.** Do **not** pack training branch + inference path + zoomed inset (`a`, `b`, `c`) onto one slide.
+- Typical one-concept-per-slide sequence:
+  1. **Slide k (Inference path)**: input -> encoder -> head -> output in the blue-tinted inference zone only.
+  2. **Slide k+1 (Training branch / loss)**: same base untouched, adding the teal dashed training-only branch and loss node above.
+  3. **Slide k+2 (Zoomed module detail)**: dedicated slide showing the interior of one key module (e.g., MLP/attention head) enlarged across the main canvas, not squeezed into a small corner box.
+  4. **Slide k+3 (Inference view, optional)**: training-only parts greyed/removed to highlight test-time simplicity.
+- Keep the base layout identical across build-up slides so the viewer's eye locks on the single newly added element.
 
 ## Two-way comparison / before-after (`06_concept_two_approaches`)
-- Two equal panels (72-948 and 972-1848, y 170-810), letters a and b. Same components drawn in both; differences carried by fill, marks, and a small quantitative bar or pill at the bottom of each panel.
-- Title names the topic ("Frozen backbone"); the conclusion is carried by the figure and one short annotation, not by a sentence. Subtitle `Method` or `Results`.
+- Two equal panels (72-948 and 972-1848, y 170-810), letters a and b, dedicated to **one single contrast**. Same components drawn in both; differences carried by fill, marks, and a small quantitative bar or pill at the bottom of each panel.
+- Title names the topic ("Frozen Backbone"); the conclusion is carried by the figure and one short annotation (`-9 %`, `2x faster`), not by a sentence. Subtitle `Method` or `Results`.
 - If numbers are invented, tag `illustrative`.
 
 ## Results chart (`07_results_chart`)
-- Panel a: grouped bars (3 groups x 2-4 series) with error bars, value labels, legend row at the top, "lower/higher is better" at the right. Panel b (optional): lines with s.d. bands and direct labels.
-- Axis lines only; ticks at round values; unit in the caption; source or "mean +- s.d., n = ..." bottom-left; honesty tag if synthetic.
-- Title names the measurement ("Holdout results"); the direction of the finding is an arrow or a delta label on the chart ("-9 %"). Subtitle `Results`.
-- Never more than 4 series per chart. Extra series go to another slide.
+- **One chart, one finding per slide.** Centre a single clean chart (either grouped bars OR a line plot—never both side-by-side on the same slide) generously across the canvas.
+- Axis lines only; ticks at round values; unit in the axis caption; source or "mean +- s.d., n = ..." bottom-left; honesty tag if synthetic.
+- Title names the measurement ("Holdout Results"); the direction of the finding is an arrow or a delta label on the chart ("-9 %"). Subtitle `Results`.
+- Never more than 3-4 series per chart. Extra benchmarks, ablations, or metrics go on their own slides.
 
 ## Qualitative results (images)
 - Rows = examples, columns = input / methods / ground truth, each cell a thumbnail with the same colour map; short column headers in muted 22 px; a shared colour bar once at the right. Mark the winner subtly (outline), not with text.
@@ -57,15 +57,16 @@ Layout recipe for each slide type. All coordinates are for 1920x1080 and follow 
 ## Table-like comparison (rare)
 - Only when many methods are compared on many yes/no attributes: rows = methods, columns = attributes, filled dot (teal) = yes, hollow grey dot = no, purple `?` = to be confirmed, highlighted row for "ours" (teal tint), legend underneath. Column headers are two-line, 22-24 px bold.
 
-## Parallel claims / "five gaps"
-- Do not make five identical text cards. Draw one object per claim (a chip, a document, a lock, a few dots with a question mark) in the palette with a one- or two-word label beneath; or use a single drawn landscape with numbered markers. Keep colours meaningful.
+## Parallel claims / multiple gaps
+- Do **not** cram 4-5 claims or gaps onto one slide (neither as cards nor as a crowded row of mini-drawings).
+- **Default**: give each key gap or claim its own focused slide with one clear schematic illustration. If an overview is needed first, show one simple visual map with 2-3 numbered landmarks, then expand one per slide.
 
 ## Timeline / plan
-- Drawn axis with ticks, bars for periods in primary blue (orange-red only for the critical item), small pictograms or marks for milestones, labels of 1-3 words. Tag guesses `estimate`.
+- Drawn axis with ticks, bars for periods in primary blue (orange-red only for the critical item), small pictograms or marks for milestones, labels of 1-3 words. Keep to one focused phase or at most 3-4 milestones per slide. Tag guesses `estimate`.
 
 ## Summary / take-away
-- A reduced version of the main figure with the contributions marked by numbered pills, or three small drawings in a row with one-word captions. At most one sentence.
-- Next steps / open questions: a short list is acceptable here (3-6 lines, 30 px), because lists are the content.
+- One single clean visual take-away per slide: either a simplified version of the main figure with at most 2-3 numbered pills, or one key take-away per slide. No sentences.
+- Next steps / open questions: at most 3 short noun-phrase items (not a long dense list), or split into individual focus slides.
 
 ## Common additions
 - Legend row (y = 978) whenever fixed semantics are used.

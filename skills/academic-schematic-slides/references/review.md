@@ -4,7 +4,7 @@ This skill ships no checker. You are a capable visual model: use that. A slide i
 
 ## Procedure per slide
 1. Convert the SVG to a PNG at the full 1920x1080 and open the PNG as an image (not just the SVG source).
-2. Look at the whole slide first: Is the point of the slide obvious in three seconds? Is it the schematic style (data drawn, not text cards)? Is there too much text?
+2. Look at the whole slide first: Is the **single concept** of the slide obvious in 2-3 seconds? Could this slide be split into two clearer slides? Is it the schematic style (data drawn, not text cards)? Is there generous whitespace and minimal text?
 3. Then inspect regions: **enlarge** any dense area (labels in a figure, small maths, legend, colour bar, corners, the zone borders, the footer). Details that vanish at slide scale show up at 2-3x.
 4. Fix every defect, re-render, look again. Repeat until clean.
 5. Add one line to `review_log.md`: slide number, what you checked, what you fixed ("overlap of label and arrow at head, moved label"; "clean").
@@ -47,14 +47,15 @@ This skill ships no checker. You are a capable visual model: use that. A slide i
 - Colours, line styles, dash patterns and the semantic language (frozen, trained, training-only, inference, removed) the same as on neighbouring slides.
 - Recurring elements (title, footer, page number, legend, source note, panel positions in build-up sequences) in the same place; in build-up sequences the base drawing has not moved.
 
-**Density**
-- Too crowded (touching elements, small text under 20 px, more than about 6-8 objects in a figure, paragraphs).
-- Too empty (large dead areas inside panels, a tiny figure floating on the page, a panel much larger than its content). Fix by resizing the panel or the figure, not by adding text.
+**One-concept & density check (mandatory split test)**
+- Ask: *"Are there two ideas, two charts, or both an overview and a zoomed detail on this slide?"* If yes, **split it into separate slides**.
+- **Hard fail**: 3 or more panels (`a/b/c`), two unrelated charts/tables on one page, main pipeline + enlarged inset squeezed together, or more than about **4-5 core visual elements** (except a final build-up summary or clean qualitative grid).
+- **Whitespace**: less than ~35 % open breathing room means the slide is too busy—split or simplify. If a single focal figure looks tiny in open space, enlarge and centre that figure; never add extra concepts or text to fill space.
 
 **Text discipline**
 - Any sentence (verb phrase, full stop, "we", "this"), any bullet list, a title over 4 words (6 at most) or a title that states a conclusion: rewrite as words.
 - Subtitle missing, not from the vocabulary, or at a different position/size from other slides.
-- More than about 30 words on the slide (formulas count as one; numbers, units, source note, tags and page chrome do not): cut or split.
+- More than about **15-20 words** on the slide (formulas count as one; numbers, units, source note, tags and page chrome do not): cut or split.
 
 **Schematic-style check**
 - Remove the labels mentally (see `figure-grammar.md`). Cards with sentences, equal boxes for unequal things, text-only flows: redraw as a schematic.
